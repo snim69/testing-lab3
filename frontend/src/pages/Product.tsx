@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { getProducts, addToCart } from "../api/api"; // Import addToCart
 import { toast } from "react-toastify";
 import { FiShoppingCart } from "react-icons/fi";
+import { filterProducts } from "../search";
 
 interface Product {
   _id: string;
@@ -18,6 +19,7 @@ interface Product {
 
 function Products() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [query, setQuery] = useState("");
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedSizes, setSelectedSizes] = useState<{ [key: string]: string }>({});
 
@@ -87,8 +89,9 @@ function Products() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <h1 className="text-3xl font-semibold text-teal-600 mb-8">Products</h1>
+      <input aria-label="Search products" placeholder="Search products" value={query} onChange={(event) => setQuery(event.target.value)} />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {products.map((product) => (
+        {filterProducts(products, query).map((product) => (
           <div
             key={product._id}
             className="group border border-neutral-300 rounded-lg bg-white hover:shadow-lg transition"

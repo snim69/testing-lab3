@@ -1,3 +1,11 @@
+[![CI](https://github.com/snim69/testing-lab3/actions/workflows/ci.yml/badge.svg)](https://github.com/snim69/testing-lab3/actions/workflows/ci.yml)
+
+# Лабораторная работа по тестированию
+
+За основу взят [edgistify-Assignment](https://github.com/Sajid788/edgistify-Assignment). Добавлены поиск по названию, тесты фронтенда на Vitest и Playwright и GitHub Actions. Playwright проверяет интерфейс с подменёнными ответами API, поэтому реальный backend и MongoDB не входят в область E2E-проверки. Coverage и линтер настроены для добавленного модуля поиска, а не для всего приложения.
+
+Запуск проверок из папки `frontend`: `npm ci`, `npx playwright install chromium`, `npm run lint:lab`, `npm run test:unit`, `npm run test:integration`, `npm run test:e2e`, `npm run build`. Проверка зависимостей: `npm audit --audit-level=critical`.
+
 # E-Commerce Platform
 
 ## Overview
